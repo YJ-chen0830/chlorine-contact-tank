@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>消毒接觸池設計 | Chlorine Contact Tank Design</title>
+<script src="https://yj-chen0830.github.io/jrh-core/jrh-core.js?v=3" defer></script>
+<style>
+  :root{--navy:#0b1f3a;--navy2:#13284a;--gold:#c9a14a;--gold2:#e0bf6e;--bg:#f5f3ee;--ink:#1c2530;--line:#d8d2c2;}
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Noto Sans TC","Segoe UI",sans-serif;background:var(--bg);color:var(--ink);}
+  header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#f5f3ee;padding:28px 32px;}
+  header h1{margin:0;font-size:22px;}
+  header span{color:var(--gold2);font-size:13px;display:block;margin-top:4px;}
+  main{max-width:1080px;margin:0 auto;padding:28px 20px 60px;}
+  .grid{display:grid;grid-template-columns:360px 1fr;gap:24px;}
+  @media(max-width:860px){.grid{grid-template-columns:1fr;}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px;box-shadow:0 2px 8px rgba(0,0,0,.05);}
+  .card h2{font-size:14.5px;margin:0 0 18px;color:var(--navy);font-weight:700;display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--gold);padding-bottom:10px;}
+  label{display:block;font-size:12px;color:#666;margin:10px 0 4px;font-weight:500;}
+  input,select{width:100%;padding:8px 11px;border:1.5px solid var(--line);border-radius:7px;font-size:13.5px;background:#fafaf8;}
+  input:focus,select:focus{outline:none;border-color:var(--gold);}
+  .sec{font-size:12px;font-weight:700;color:var(--navy);margin:16px 0 6px;border-left:4px solid var(--gold);padding-left:9px;letter-spacing:.04em;text-transform:uppercase;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .note{font-size:11.5px;color:#999;margin-top:12px;line-height:1.75;background:#f9f7f2;border-radius:6px;padding:9px 12px;}
+  button.calc-btn{margin-top:16px;width:100%;padding:12px;border:none;border-radius:8px;background:var(--navy);color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;}
+  button.calc-btn:hover{background:var(--navy2);}
+  button.pro-btn{margin-top:12px;width:100%;padding:12px;border:none;border-radius:8px;background:var(--gold);color:var(--navy);font-size:14.5px;font-weight:700;cursor:pointer;}
+  button.pro-btn:hover{filter:brightness(1.08);}
+  table{width:100%;border-collapse:collapse;margin-top:10px;border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+  th{background:var(--navy);color:#f5f3ee;font-weight:600;font-size:12px;padding:9px 10px;text-align:left;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  td{padding:9px 10px;font-size:13px;border-bottom:1px solid var(--line);}
+  tr:nth-child(even) td{background:#f9f7f3;}
+  td:last-child{text-align:right;font-weight:700;}
+  .ok{color:#1a7d3a;font-weight:700;}
+  .ng{color:#c0392b;font-weight:700;}
+  .warn{color:#a05a00;font-weight:700;}
+  details.proc{margin-top:16px;border:1px solid var(--line);border-radius:8px;background:#fafaf8;overflow:hidden;}
+  details.proc summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:13px;color:var(--navy);user-select:none;list-style:none;display:flex;align-items:center;gap:6px;}
+  details.proc summary::before{content:"▶";font-size:10px;transition:transform .2s;}
+  details[open].proc summary::before{transform:rotate(90deg);}
+  details.proc pre{margin:0;padding:12px 16px 16px;font-family:"Courier New",monospace;font-size:11.5px;line-height:1.9;white-space:pre-wrap;color:#2c3e50;border-top:1px solid var(--line);}
+  .proj-section{background:#fff;border:1px solid var(--gold);border-radius:10px;padding:18px 22px;margin-bottom:20px;}
+  .proj-section h3{margin:0 0 12px;color:var(--navy);font-size:14px;font-weight:700;}
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  @media(max-width:600px){.proj-grid{grid-template-columns:1fr;}}
+  .mob-tabs{display:none;}
+  .result-note{margin-top:14px;padding:12px 14px;border-radius:8px;background:#f9f7f2;border:1px solid var(--line);font-size:12px;line-height:1.8;}
+  @media screen and (max-width:767px){
+    .mob-tabs{display:flex;background:var(--bg);border-bottom:2px solid var(--line);margin:0 -20px 0;padding:0 20px;}
+    .mob-tab{flex:1;padding:11px 4px;text-align:center;font-size:13.5px;font-weight:700;color:#888;cursor:pointer;background:transparent;border:none;border-bottom:3px solid transparent;}
+    .mob-tab.active{color:var(--navy);border-bottom-color:var(--gold);}
+    .grid{display:block;}
+    .grid>.card{display:none;}
+    .grid>.card.mob-active{display:block;}
+  }
+  @media print{
+    header,.no-print{display:none!important;}
+    body{background:#fff;margin:0;font-size:9pt;line-height:1.5;color:#111;}
+    main{padding:0;max-width:100%!important;}
+    .grid{grid-template-columns:1fr!important;gap:10pt!important;}
+    .card{box-shadow:none!important;border:1px solid #ccc!important;border-radius:4pt!important;padding:10pt 12pt!important;break-inside:avoid;}
+    .card h2{font-size:10.5pt!important;padding-bottom:6pt!important;margin-bottom:9pt!important;}
+    label{font-size:8pt!important;margin:6pt 0 2pt!important;}
+    .sec{font-size:8pt!important;margin:10pt 0 4pt!important;}
+    .note,.result-note{font-size:7.5pt!important;padding:6pt 9pt!important;}
+    table{border:1px solid #bbb!important;border-radius:0!important;margin-top:6pt!important;}
+    th{font-size:8pt!important;padding:5pt 7pt!important;background:#0b1f3a!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    td{font-size:8.5pt!important;padding:5pt 7pt!important;}
+    tr:nth-child(even) td{background:#f5f5f5!important;}
+    details.proc{display:block!important;margin-top:10pt!important;border:1pt solid #0b1f3a!important;border-radius:4pt!important;break-inside:avoid;background:#f9f9f6!important;}
+    details.proc>summary{display:none!important;}
+    details.proc::before{content:"📋  計算過程（供第三方檢核）";display:block;font-weight:700;font-size:8pt;color:#0b1f3a;padding:6pt 10pt 4pt;border-bottom:1px solid #ccc;letter-spacing:.04em;}
+    details.proc>pre{font-size:7pt!important;line-height:1.65!important;white-space:pre-wrap!important;padding:6pt 10pt 10pt!important;color:#1a1a1a!important;font-family:"Courier New",monospace!important;}
+    .proj-section{border:1.5pt solid #0b1f3a!important;border-radius:4pt!important;}
+    button.pro-btn,button.calc-btn{display:none!important;}
+    @page{margin:15mm 12mm;size:A4;}
+  }
+</style>
+</head>
+<body data-tool="cct">
+<header>
+  <a href="https://yj-chen0830.github.io/engineering-hub/" style="color:var(--gold2);font-size:12.5px;text-decoration:none;display:inline-block;margin-bottom:8px;">← 返回工程計算中心</a>
+  <h1>🧪 消毒接觸池設計（CT值法）</h1>
+  <span>EPA / Ten States Standards 通用 CT 值與 Baffling Factor 法，檢核短流效應與槽體幾何</span>
+</header>
+<main>
+
+<div class="proj-section no-print" id="projSection">
+  <h3>📁 專案資訊（列印時帶入計算書封面）</h3>
+  <div class="proj-grid">
+    <div><label>工程名稱</label><input id="pj-name" placeholder="○○污水處理廠消毒改善工程"></div>
+    <div><label>工程地點</label><input id="pj-loc" placeholder="○○市○○區"></div>
+    <div><label>承造廠商</label><input id="pj-contractor" placeholder="○○工程顧問股份有限公司"></div>
+    <div><label>文件編號</label><input id="pj-docno" placeholder="CCT-CAL-001"></div>
+    <div><label>計算者</label><input id="pj-calc" placeholder="姓名"></div>
+    <div><label>審核者</label><input id="pj-review" placeholder="姓名"></div>
+    <div><label>計算日期</label><input id="pj-date" type="date"></div>
+  </div>
+</div>
+
+<div class="mob-tabs">
+  <button class="mob-tab active" onclick="switchMobTab('cct-in',this)">📋 輸入參數</button>
+  <button class="mob-tab" id="mobTab-cct-r" onclick="switchMobTab('cct-r',this)">📊 計算結果</button>
+</div>
+
+<div class="grid">
+  <div class="card mob-active" data-tab="cct-in">
+    <h2>設計輸入條件</h2>
+
+    <div class="sec">流量與消毒目標</div>
+    <label>設計流量 Q (m³/day)</label>
+    <input id="cct-Q" type="number" value="12000" step="100" min="1">
+
+    <div class="row2">
+      <div><label>要求理論接觸時間 t_required (min)</label><input id="cct-treq" type="number" value="30" step="1" min="1"></div>
+      <div><label>餘氯濃度 C_residual (mg/L)</label><input id="cct-C" type="number" value="1.0" step="0.1" min="0"></div>
+    </div>
+
+    <label>法規最低 CT 值需求 (mg·min/L)</label>
+    <input id="cct-CTmin" type="number" value="450" step="1" min="0">
+
+    <div class="sec">水池型式 / Baffling Factor</div>
+    <label>池型與整流程度</label>
+    <select id="cct-bf">
+      <option value="0.1">完全未整流 (unbaffled) BF = 0.1</option>
+      <option value="0.3">差 (poor) BF = 0.3</option>
+      <option value="0.5">一般 (average) BF = 0.5</option>
+      <option value="0.7" selected>優良 (迂迴槽 superior) BF = 0.7</option>
+      <option value="1.0">理論活塞流 (perfect plug flow) BF = 1.0</option>
+    </select>
+
+    <div class="sec">槽體尺寸（選填，用於估算長度）</div>
+    <div class="row2">
+      <div><label>有效水深 depth (m)</label><input id="cct-depth" type="number" value="4.0" step="0.1" min="0"></div>
+      <div><label>槽寬 width (m)</label><input id="cct-width" type="number" value="3.0" step="0.1" min="0"></div>
+    </div>
+
+    <button class="calc-btn" onclick="calcCCT()">計算 CT 與接觸池尺寸</button>
+    <div class="note">預設範例：Q = 12,000 m³/day、t = 30 min、BF = 0.7、C = 1.0 mg/L、CT需求 = 450 mg·min/L、depth = 4.0 m、width = 3.0 m。CT 需求會依放流水用途、pH、溫度與法規標準而變動，正式設計前請以主管機關或專案規範值為準。</div>
+  </div>
+
+  <div class="card" data-tab="cct-r">
+    <h2>CT 檢核與槽體建議</h2>
+    <div id="cct-result"><p style="color:#888">尚未計算</p></div>
+    <details class="proc" id="cct-proc" style="display:none">
+      <summary>📋 計算過程（供第三方檢核）</summary>
+      <pre id="cct-proc-text"></pre>
+    </details>
+    <button class="pro-btn no-print" onclick="openPro()">📄 產出計算書 PDF</button>
+  </div>
+</div>
+
+</main>
+<script>
+function switchMobTab(name,btn){
+  btn.parentElement.querySelectorAll('.mob-tab').forEach(function(t){t.classList.remove('active');});
+  btn.classList.add('active');
+  btn.parentElement.nextElementSibling.querySelectorAll('.card').forEach(function(c){
+    c.classList.toggle('mob-active',c.dataset.tab===name);
+  });
+}
+function openPro(){JRH.checkEmail(function(){jrhPrint('污水處理廠加氯消毒接觸池設計計算書');});}
+function v(id){return parseFloat(document.getElementById(id).value)||0;}
+function f1(x){return x.toFixed(1);}
+function f2(x){return x.toFixed(2);}
+function f3(x){return x.toFixed(3);}
+
+function calcCCT(){
+  var Q=v('cct-Q');
+  var tRequired=v('cct-treq');
+  var BF=v('cct-bf');
+  var C=v('cct-C');
+  var CTmin=v('cct-CTmin');
+  var depth=v('cct-depth');
+  var width=v('cct-width');
+
+  var tDay=tRequired/1440;
+  var Vtheoretical=Q*tDay;
+  var t10=tRequired*BF;
+  var CT=C*t10;
+  var ok=CT>=CTmin;
+
+  var requiredT10=C>0?CTmin/C:0;
+  var requiredTRequired=BF>0?requiredT10/BF:0;
+  var requiredVolume=Q*(requiredTRequired/1440);
+  var requiredC=t10>0?CTmin/t10:0;
+
+  var length=0;
+  var aspect=0;
+  var hasGeometry=depth>0&&width>0;
+  if(hasGeometry){
+    length=Vtheoretical/(depth*width);
+    aspect=width>0?length/width:0;
+  }
+
+  var tankLabel=document.getElementById('cct-bf').selectedOptions[0].text;
+  var superiorSelected=Math.abs(BF-0.7)<1e-9;
+  var aspectOK=!hasGeometry?null:aspect>=20;
+
+  var statusHtml=ok?'<span class="ok">OK</span>':'<span class="ng">NG</span>';
+  var geomText='未輸入有效水深與槽寬，無法估算槽長';
+  if(hasGeometry){
+    geomText='L = '+f2(length)+' m，L/W = '+f2(aspect)+(superiorSelected?(' '+(aspectOK?'<span class="ok">OK</span>':'<span class="warn">建議不足</span>')):'');
+  }
+
+  var advice=ok
+    ? '目前 CT 值已達最低需求。正式設計仍應再核對尖峰流量、池內死角、餘氯衰減與消毒副產物控制。'
+    : '目前 CT 值不足，需增加接觸時間（加大槽體、增加串聯迂迴）或提高餘氯濃度。若維持 BF 與 C 不變，理論接觸時間至少需 '+f2(requiredTRequired)+' 分鐘；若維持現有 t10，不變更池體時，餘氯至少需 '+f2(requiredC)+' mg/L。';
+
+  var geomAdvice='';
+  if(hasGeometry&&superiorSelected&&!aspectOK){
+    geomAdvice='已選「優良 superior」型式，但目前長寬比 L/W = '+f2(aspect)+'，低於常見迂迴槽建議值 20:1，需調整平面配置或增加迂迴段數。';
+  }else if(hasGeometry&&superiorSelected&&aspectOK){
+    geomAdvice='以目前尺寸估算，長寬比符合優良迂迴槽常見建議值 20:1。';
+  }
+
+  var rows=[
+    ['設計流量 Q',f2(Q)+' m³/day'],
+    ['理論接觸時間 t_required',f2(tRequired)+' min'],
+    ['Baffling Factor, BF',f2(BF)],
+    ['理論有效容積 V_theoretical',f2(Vtheoretical)+' m³'],
+    ['實際 T10 接觸時間 t10',f2(t10)+' min'],
+    ['CT 值 = C × t10',f2(CT)+' mg·min/L '+statusHtml],
+    ['法規最低 CT 值需求',f2(CTmin)+' mg·min/L'],
+    ['槽體建議尺寸',geomText]
+  ];
+
+  var html='<table><tr><th>項目</th><th>數值</th></tr>';
+  rows.forEach(function(row){html+='<tr><td>'+row[0]+'</td><td>'+row[1]+'</td></tr>';});
+  html+='</table>';
+  html+='<div class="result-note"><strong>判定：</strong>'+(ok?'CT 值符合需求。':'CT 值未達需求。')+'<br>'+advice+(geomAdvice?'<br>'+geomAdvice:'')+'</div>';
+  document.getElementById('cct-result').innerHTML=html;
+
+  var p='';
+  p+='━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
+  p+='  消毒接觸池設計計算過程（CT 值法 + Baffling Factor）\n';
+  p+='━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n';
+  p+='【輸入】\n';
+  p+='  Q = '+Q+' m³/day\n';
+  p+='  t_required = '+tRequired+' min\n';
+  p+='  池型 = '+tankLabel+'\n';
+  p+='  C_residual = '+C+' mg/L\n';
+  p+='  CT_min = '+CTmin+' mg·min/L\n';
+  p+='  depth = '+depth+' m, width = '+width+' m\n\n';
+  p+='【一】理論接觸池有效容積\n';
+  p+='  t_required(day) = '+tRequired+'/1440 = '+f6(tDay)+' day\n';
+  p+='  V_theoretical = Q × t_required(day)\n';
+  p+='                = '+Q+' × '+f6(tDay)+'\n';
+  p+='                = '+f2(Vtheoretical)+' m³\n\n';
+  p+='【二】實際 T10 接觸時間（考慮短流）\n';
+  p+='  t10 = t_required × BF\n';
+  p+='      = '+tRequired+' × '+BF+'\n';
+  p+='      = '+f2(t10)+' min\n\n';
+  p+='【三】CT 值檢核\n';
+  p+='  CT = C_residual × t10\n';
+  p+='     = '+C+' × '+f2(t10)+'\n';
+  p+='     = '+f2(CT)+' mg·min/L\n';
+  p+='  比較：'+f2(CT)+' '+(ok?'>=':'<')+' '+f2(CTmin)+' → '+(ok?'OK':'NG')+'\n\n';
+  p+='【四】不足時之反算建議\n';
+  if(C>0&&BF>0){
+    p+='  所需 t10 = CT_min / C = '+CTmin+' / '+C+' = '+f2(requiredT10)+' min\n';
+    p+='  所需理論接觸時間 = 所需 t10 / BF = '+f2(requiredT10)+' / '+BF+' = '+f2(requiredTRequired)+' min\n';
+    p+='  對應所需理論有效容積 = Q × ('+f2(requiredTRequired)+'/1440) = '+f2(requiredVolume)+' m³\n';
+  }else{
+    p+='  C 或 BF 為 0，無法反算所需接觸時間與槽體容積。\n';
+  }
+  if(t10>0){
+    p+='  若維持現有 t10 = '+f2(t10)+' min，所需餘氯 C_required = CT_min / t10 = '+CTmin+' / '+f2(t10)+' = '+f2(requiredC)+' mg/L\n';
+  }
+  p+='\n【五】槽體尺寸估算\n';
+  if(hasGeometry){
+    p+='  L = V_theoretical / (depth × width)\n';
+    p+='    = '+f2(Vtheoretical)+' / ('+depth+' × '+width+')\n';
+    p+='    = '+f2(length)+' m\n';
+    p+='  長寬比 L/W = '+f2(length)+' / '+width+' = '+f2(aspect)+'\n';
+    if(superiorSelected){
+      p+='  優良迂迴槽建議檢核：L/W '+(aspectOK?'>=':'<')+' 20 → '+(aspectOK?'OK':'建議不足')+'\n';
+    }
+  }else{
+    p+='  depth 或 width 未輸入有效值，故未估算槽長。\n';
+  }
+  p+='\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
+  p+='  參考：EPA 消毒接觸池 T10/CT 概念；Ten States Standards 接觸池短流修正觀念\n';
+  p+='  備註：本工具供初步配置與審查前自檢，實際設計仍須配合尖峰係數、水力模擬、餘氯衰減與法規條文複核\n';
+  p+='━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━';
+
+  document.getElementById('cct-proc-text').textContent=p;
+  document.getElementById('cct-proc').style.display='';
+  if(window.innerWidth<768){var b=document.getElementById('mobTab-cct-r');if(b)switchMobTab('cct-r',b);}
+}
+
+function f6(x){return x.toFixed(6);}
+
+calcCCT();
+</script>
+<script>
+window.jrhDocMeta={
+  "doc":"污水處理廠加氯消毒接觸池設計計算書",
+  "codes":[
+    "EPA 消毒設計常用 CT 值（Concentration × Time）觀念",
+    "Ten States Standards 接觸池 Baffling Factor / T10 短流修正觀念",
+    "本工具以 V = Q×t/1440、t10 = t×BF、CT = C×t10 進行初步檢核"
+  ],
+  "notes":[
+    "本工具供污水處理廠或再生水系統加氯消毒接觸池之初步設計與方案比較，不取代正式設計計算書。",
+    "法規最低 CT 值需求會受放流水用途、溫度、pH、病原控制目標與主管機關規定影響，使用前應自行確認設計標準。",
+    "Baffling Factor 為池內短流與混合效果之簡化參數，實際工程仍建議配合流場分析、示蹤試驗或既有廠運轉經驗校正。",
+    "若 CT 值不足，可從增加理論接觸時間、提高池體迂迴程度、提升餘氯濃度或重新檢討尖峰流量假設等方向改善。",
+    "槽體長寬比 20:1 為優良迂迴槽常見建議值，並非所有池型之唯一法規門檻，仍須按實際配置與設計依據判讀。"
+  ]
+};
+</script>
+</body>
+</html>
